@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Muellamues: Cultivos y Territorio — INGEX NOVATECH</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="encabezado">
+    <div class="encabezado-interno">
+      <img src="img/logo_resguardo.png" alt="Logo Resguardo Indígena de Muellamues" class="logo-inst">
+      <div class="titulos-header">
+        <h1>Muellamues: Cultivos y Territorio</h1>
+        <p>INGEX NOVATECH — Cabildo Indígena Universitario del Resguardo de Muellamues</p>
+      </div>
+      <img src="img/logo_cabildo.png" alt="Logo Cabildo Indígena Universitario" class="logo-inst">
+    </div>
+  </header>
+
+  <nav class="barra-nav" aria-label="Secciones principales">
+    <div class="nav-interno">
+      <button type="button" class="btn-tab activo" data-tab="casos">1. Nuestros casos</button>
+      <button type="button" class="btn-tab" data-tab="bitacora">2. Mi visita al cultivo</button>
+      <button type="button" class="btn-tab" data-tab="guia">3. Guía de campo</button>
+      <button type="button" class="btn-tab" data-tab="tecnologia">4. Simulador NDVI y taller</button>
+      <button type="button" class="btn-tab" data-tab="territorio">5. Monitoreo territorial</button>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+
+    <!-- SECCION 1: NUESTROS CASOS -->
+    <section id="casos" class="seccion activa">
+      <h2 class="titulo-seccion">Fichas técnicas de los lotes</h2>
+      <p class="subtitulo-seccion">Selecciona un lote para revisar la información recogida en campo y sus imágenes de referencia.</p>
+
+      <div class="selector-lotes">
+        <button type="button" class="btn-lote activo" data-lote="P1">
+          <strong>Lote P1</strong>
+          <span>Variedad Superior • Aprox. 2.000 m²</span>
+        </button>
+        <button type="button" class="btn-lote" data-lote="P2">
+          <strong>Lote P2</strong>
+          <span>Capira y Superior • Aprox. media hectárea</span>
+        </button>
+      </div>
+
+      <div id="resumenLote" class="grid-resumen"></div>
+
+      <div class="tarjeta">
+        <h3>Ficha del cultivo</h3>
+        <table class="tabla-ficha">
+          <tbody id="tablaFichaBody"></tbody>
+        </table>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Evidencias fotográficas y mapas</h3>
+        <p style="margin:0 0 8px; font-size:0.88rem; color:#52606d;">Haz clic en cualquier imagen para verla más grande.</p>
+        <div id="galeriaLote" class="galeria"></div>
+        <div id="notaSectores" class="sectores-pendientes"></div>
+      </div>
+    </section>
+
+    <!-- SECCION 2: BITACORA -->
+    <section id="bitacora" class="seccion">
+      <h2 class="titulo-seccion">Mi visita al cultivo</h2>
+      <p class="subtitulo-seccion">Anota lo que observas en cada sector del lote. Los registros se guardan en este dispositivo y puedes descargarlos en CSV o JSON.</p>
+
+      <div class="tarjeta">
+        <h3>Registrar observación</h3>
+        <form id="formBitacora">
+          <div class="grid-form">
+            <div class="campo">
+              <label for="fechaVisita">Fecha</label>
+              <input type="date" id="fechaVisita" required>
+            </div>
+            <div class="campo">
+              <label for="loteVisita">Lote</label>
+              <select id="loteVisita">
+                <option value="P1">Lote P1</option>
+                <option value="P2-A">Lote P2-A</option>
+                <option value="P2-B">Lote P2-B</option>
+                <option value="Otro">Otro lote</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="sectorVisita">Sector</label>
+              <select id="sectorVisita">
+                <option value="Vista general">Vista general</option>
+                <option value="Sector A">Sector A</option>
+                <option value="Sector B">Sector B</option>
+                <option value="Sector C">Sector C</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="estadoVisita">Señal principal</label>
+              <select id="estadoVisita">
+                <option value="Cultivo normal">Cultivo normal</option>
+                <option value="Hojas amarillas">Hojas amarillas</option>
+                <option value="Presencia de plaga">Presencia de plaga</option>
+                <option value="Suelo seco o descubierto">Suelo seco o descubierto</option>
+                <option value="Exceso de humedad">Exceso de humedad</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="campo" style="margin-bottom:10px;">
+            <label for="obsVisita">Qué se observa en campo</label>
+            <textarea id="obsVisita" placeholder="Ejemplo: hojas amarillas en tres matas del surco superior, suelo húmedo entre surcos..." required></textarea>
+          </div>
+
+          <div class="campo">
+            <label for="tareaVisita">Tarea o seguimiento (opcional)</label>
+            <input type="text" id="tareaVisita" placeholder="Ejemplo: volver a revisar en 8 días o consultar con técnico">
+          </div>
+
+          <div class="acciones-row">
+            <button type="submit" class="btn btn-primario">Guardar observación</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tarjeta">
+        <div class="registro-top">
+          <h3 style="margin:0;">Historial guardado</h3>
+          <span id="contadorRegistros" class="badge">0 registro(s)</span>
+        </div>
+
+        <div class="acciones-row" style="margin-bottom:12px;">
+          <label for="filtroLoteBitacora" style="font-size:0.88rem; font-weight:600;">Filtrar:</label>
+          <select id="filtroLoteBitacora" style="padding:6px 10px; border-radius:6px; border:1px solid #bcccdc;">
+            <option value="todos">Todos los lotes</option>
+            <option value="P1">Lote P1</option>
+            <option value="P2-A">Lote P2-A</option>
+            <option value="P2-B">Lote P2-B</option>
+            <option value="Otro">Otro lote</option>
+          </select>
+          <button type="button" id="btnExportarCSV" class="btn btn-secundario">Descargar CSV</button>
+          <button type="button" id="btnExportarJSON" class="btn btn-secundario">Descargar JSON</button>
+        </div>
+
+        <div id="listaRegistros" class="lista-registros"></div>
+      </div>
+    </section>
+
+    <!-- SECCION 3: GUIA DE CAMPO -->
+    <section id="guia" class="seccion">
+      <h2 class="titulo-seccion">Qué observar y cuándo consultar</h2>
+      <p class="subtitulo-seccion">Puntos prácticos sobre plagas, hojas, semilla y cuidado del suelo a partir de las inquietudes recogidas en las entrevistas.</p>
+
+      <div class="filtros-guia">
+        <button type="button" class="btn-filtro activo" data-cat="todos">Todos</button>
+        <button type="button" class="btn-filtro" data-cat="plagas">Plagas</button>
+        <button type="button" class="btn-filtro" data-cat="semilla">Hojas y semilla</button>
+        <button type="button" class="btn-filtro" data-cat="suelo">Suelo y agua</button>
+      </div>
+
+      <div id="gridGuia" class="grid-guia"></div>
+
+      <div class="aviso-guia">
+        <strong>Importante:</strong> esta guía ayuda a observar, tomar fotos útiles y llevar un registro ordenado. No emite diagnósticos ni recomienda agroquímicos automáticamente; ante dudas, consulte con un agrónomo o técnico local.
+      </div>
+    </section>
+
+    <!-- SECCION 4: TECNOLOGIA Y TALLER -->
+    <section id="tecnologia" class="seccion">
+      <h2 class="titulo-seccion">Cómo observa la tecnología</h2>
+      <p class="subtitulo-seccion">Herramienta de demostración para explicar cómo funciona el índice NDVI y el alcance real de las imágenes satelitales.</p>
+
+      <div class="grid-dos">
+        <div class="tarjeta">
+          <span class="rotulo-sim">Simulación educativa, no medición del cultivo</span>
+          <h3>Calculadora de NDVI</h3>
+          <p style="font-size:0.88rem; color:#52606d; margin-top:0;">
+            Fórmula: <strong>NDVI = (NIR − Rojo) / (NIR + Rojo)</strong>. Mueve los controles para ver cómo cambia el índice.
+          </p>
+
+          <div class="control-rango">
+            <label for="inputNir">
+              <span>Reflectancia infrarroja cercana (NIR)</span>
+              <span id="valNir">0.65</span>
+            </label>
+            <input type="range" id="inputNir" min="0" max="1" step="0.01" value="0.65">
+          </div>
+
+          <div class="control-rango">
+            <label for="inputRojo">
+              <span>Reflectancia roja (Rojo)</span>
+              <span id="valRojo">0.15</span>
+            </label>
+            <input type="range" id="inputRojo" min="0" max="1" step="0.01" value="0.15">
+          </div>
+
+          <div class="resultado-ndvi">
+            <div style="font-size:0.82rem; color:#52606d;">Resultado estimado</div>
+            <div id="ndviValor" class="ndvi-numero">0.63</div>
+            <div class="barra-escala">
+              <div id="marcadorNdvi" class="marcador-escala" style="left:81.5%;"></div>
+            </div>
+            <div class="etiquetas-escala">
+              <span>-1.0</span>
+              <span>0.0</span>
+              <span>+1.0</span>
+            </div>
+            <p id="ndviInterpretacion" style="margin:8px 0 0; font-size:0.87rem;"></p>
+          </div>
+        </div>
+
+        <div class="tarjeta">
+          <span class="rotulo-sim">Ejemplo visual de resolución</span>
+          <h3>Tamaño de píxel sobre un lote</h3>
+          <p style="font-size:0.88rem; color:#52606d; margin-top:0;">
+            Compara cómo se ve un lote de 20 × 100 m según el tamaño de píxel del satélite.
+          </p>
+
+          <div class="campo" style="margin-bottom:10px;">
+            <label for="selectResolucion">Resolución satelital</label>
+            <select id="selectResolucion">
+              <option value="10">10 metros (Sentinel-2)</option>
+              <option value="30">30 metros (Landsat)</option>
+            </select>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="canvasPixel" width="400" height="170"></canvas>
+          </div>
+          <p id="textoPixel" style="font-size:0.87rem; margin:10px 0 0; color:#52606d;"></p>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="registro-top">
+          <h3 style="margin:0;">Preguntas rápidas del taller</h3>
+          <button type="button" id="btnReiniciarTaller" class="btn btn-secundario">Reiniciar</button>
+        </div>
+        <p id="puntajeTaller" style="font-size:0.88rem; color:#52606d; margin-top:4px;"></p>
+        <div id="listaPreguntas"></div>
+      </div>
+    </section>
+
+
+    <!-- SECCION 5: MONITOREO TERRITORIAL (SENTINEL-2 / GEE) -->
+    <section id="territorio" class="seccion">
+      <h2 class="titulo-seccion">Monitoreo territorial — Resguardo de Muellamues (2026)</h2>
+      <p class="subtitulo-seccion">Datos satelitales reales de Sentinel-2 procesados en Google Earth Engine con filtro de nubes Cloud Score+ sobre la zona del resguardo.</p>
+
+      <div class="grid-resumen">
+        <div class="metrica">
+          <div class="etiqueta">Pasadas Sentinel-2 (2026)</div>
+          <div class="valor">174 imágenes</div>
+        </div>
+        <div class="metrica">
+          <div class="etiqueta">Con &gt;30 % de nubes</div>
+          <div class="valor">170 (97,7 %)</div>
+        </div>
+        <div class="metrica">
+          <div class="etiqueta">Fechas con píxeles útiles</div>
+          <div class="valor">95 pasadas</div>
+        </div>
+        <div class="metrica">
+          <div class="etiqueta">Humedad mínima (NDMI)</div>
+          <div class="valor">0,086 (Sep) → 0,249 (Dic)</div>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <div class="registro-top">
+          <h3 style="margin:0;">Comparador Verano vs. Lluvias (2026)</h3>
+          <div class="filtros-guia" style="margin:0;">
+            <button type="button" class="btn-filtro activo" data-indice="ndvi">NDVI (Vegetación)</button>
+            <button type="button" class="btn-filtro" data-indice="ndmi">NDMI (Humedad)</button>
+          </div>
+        </div>
+        <p style="font-size:0.88rem; color:#52606d; margin:6px 0 8px;">
+          Mueve el control deslizante para comparar el compuesto de <strong>Verano (Jun–Sep)</strong> frente a <strong>Lluvias (Oct–Dic)</strong>. Las zonas negras indican sectores con nubosidad persistente.
+        </p>
+
+        <div class="comparador-wrap" id="comparadorWrap">
+          <img id="imgDer" src="img/ndvi_lluvias.jpg" alt="Mapa Lluvias Muellamues">
+          <div class="comparador-overlay" id="comparadorOverlay">
+            <img id="imgIzq" src="img/ndvi_verano.jpg" alt="Mapa Verano Muellamues">
+          </div>
+          <span class="etiqueta-mapa etiqueta-izq">Verano (Jun–Sep)</span>
+          <span class="etiqueta-mapa etiqueta-der">Lluvias (Oct–Dic)</span>
+        </div>
+
+        <input type="range" id="sliderComparador" class="slider-comparador" min="5" max="95" value="50" aria-label="Comparar Verano y Lluvias">
+
+        <div class="leyenda-barra">
+          <span id="leyendaMin">Menor vigor</span>
+          <div id="leyendaGrad" class="leyenda-gradiente grad-ndvi"></div>
+          <span id="leyendaMax">Mayor vigor</span>
+        </div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>Evolución mensual de NDVI y NDMI en Muellamues (2026)</h3>
+        <p style="font-size:0.88rem; color:#52606d; margin-top:0;">
+          Promedios mensuales calculados sobre las 95 pasadas con píxeles despejados. La caída de humedad en septiembre (0,086) coincide con la época seca reportada al inicio del ciclo de papa y la recuperación de noviembre–diciembre con el regreso de las lluvias.
+        </p>
+        <div class="canvas-wrap">
+          <canvas id="canvasSerieAnual" width="820" height="300"></canvas>
+        </div>
+      </div>
+
+      <div class="aviso-guia">
+        <strong>Conclusión de ingeniería:</strong> en 2026, el 97,7 % de las pasadas de Sentinel-2 sobre Muellamues superaron el 30 % de nubosidad. Combinar compuestos satelitales para visión territorial con registros directos en campo (bitácora y fotos por sector) permite tomar mejores decisiones sin depender únicamente de días despejados.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal para ampliar fotos -->
+  <div id="modalFoto" class="modal-foto" role="dialog" aria-modal="true" aria-label="Vista ampliada">
+    <div class="modal-contenido">
+      <img id="modalImg" src="" alt="Vista ampliada">
+      <div class="modal-pie">
+        <span id="modalCaption"></span>
+        <button type="button" id="btnCerrarModal" class="btn btn-primario">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
